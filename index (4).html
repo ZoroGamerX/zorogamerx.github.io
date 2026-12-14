@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Fog — ZoroGamerX</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#08090d;color:#f0f2f8;display:flex;flex-direction:column;align-items:center;padding:20px 15px;text-align:center}
+.ad{width:100%;max-width:728px;background:#0e1018;border:1px dashed #2c3347;color:#525b73;padding:10px;font-size:12px;margin:12px 0;border-radius:6px}
+.box{width:100%;max-width:500px;background:#12151f;border:1px solid #232838;border-radius:12px;padding:22px 18px}
+.brand{color:#c5a059;font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase}
+h1{font-size:28px;margin:6px 0;color:#fff}
+.sub{color:#8b93a6;font-size:14px;margin-bottom:18px}
+#arena{width:100%;height:190px;background:#1a1f2e;border:2px solid #2e364f;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;user-select:none;padding:15px}
+#arena.wait{background:#3d1214;border-color:#d9383a}
+#arena.go{background:#164a28;border-color:#2ecc71}
+#aTxt{font-size:20px;font-weight:800}
+#aSub{font-size:13px;color:#cbd2e0;margin-top:6px}
+#res{display:none;margin-top:18px}
+.score{font-size:20px;font-weight:bold;color:#c5a059;margin-bottom:12px}
+input{width:100%;padding:11px;background:#08090d;border:1px solid #2e364f;color:#fff;border-radius:6px;margin-bottom:10px;text-align:center}
+.btn{display:block;width:100%;padding:12px;border:none;border-radius:6px;font-weight:bold;font-size:14px;cursor:pointer;text-decoration:none;margin-top:8px}
+.gold{background:#c5a059;color:#08090d}
+.yt{background:#d9383a;color:#fff}
+.dl{background:#2e7d32;color:#fff;display:none}
+.dir{background:#1e2433;color:#c5a059;border:1px solid #353f59}
+canvas{margin:12px auto 4px;max-width:100%;border-radius:8px;border:1px solid #c5a059;display:none}
+footer{margin-top:25px;font-size:13px;color:#8b93a6}
+footer a{color:#c5a059;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="ad">ADVERTISEMENT BANNER (Top Adsterra / Monetag)</div>
+<div class="box">
+<div class="brand">ZoroGamerX Official Challenge</div>
+<h1>BEYOND THE FOG</h1>
+<p class="sub">Tap the arena the instant the Fog Lantern turns <b>GREEN</b> to test your Beast Reflexes.</p>
+<div id="arena" onpointerdown="tap()">
+<div id="aTxt">TAP TO START TEST</div>
+<div id="aSub">Prove you can control the cursed cloak</div>
+</div>
+<div id="res">
+<div class="score" id="sDisp">Speed: 0 ms</div>
+<input type="text" id="pName" placeholder="Enter Hunter Name..." maxlength="18">
+<button class="btn gold" onclick="makeCard()">🎴 Generate Hunter Card</button>
+<canvas id="cvs" width="440" height="220"></canvas>
+<button class="btn dir" id="sBtn" style="display:none" onclick="saveCard()">⬇ Save Card PNG</button>
+<p id="uTxt" style="font-size:13px;color:#8b93a6;margin:16px 0 6px">Subscribe to unlock Demo v1.0 download:</p>
+<a href="https://youtube.com/@zoro285x?si=uJhxX6CUWTjp0uX8" target="_blank" class="btn yt" onclick="unlock()">▶ Subscribe to ZoroGamerX</a>
+<a href="https://zorogamerx.itch.io/beyond-the-fog" target="_blank" id="dlBtn" class="btn dl">🎮 Download Game (Android & PC)</a>
+</div>
+<div style="margin-top:18px;padding-top:14px;border-top:1px solid #232838">
+<a href="https://zorogamerx.itch.io/beyond-the-fog" target="_blank" class="btn dir">📥 Play / Download on itch.io</a>
+</div>
+</div>
+<div class="ad">ADVERTISEMENT BANNER (Bottom Adsterra / Monetag)</div>
+<footer>By <a href="https://youtube.com/@zoro285x?si=uJhxX6CUWTjp0uX8" target="_blank">ZoroGamerX</a> • <a href="https://zorogamerx.itch.io/beyond-the-fog" target="_blank">Beyond The Fog</a></footer>
+<script>
+let st='idle',t0=0,tm=null,ms=0,rk='';
+const ar=document.getElementById('arena'),tx=document.getElementById('aTxt'),sb=document.getElementById('aSub'),rs=document.getElementById('res');
+function tap(){
+if(st==='idle'||st==='done'){
+st='wait';ar.className='wait';tx.textContent='WAIT FOR GREEN...';sb.textContent='Do not tap early!';rs.style.display='none';
+tm=setTimeout(()=>{st='go';ar.className='go';tx.textContent='UNLEASH THE BEAST!';sb.textContent='TAP FAST!';t0=performance.now();},Math.floor(Math.random()*2500)+1500);
+}else if(st==='wait'){
+clearTimeout(tm);st='idle';ar.className='';tx.textContent='TOO EARLY! TAP TO RETRY';sb.textContent='The mist consumed you';
+}else if(st==='go'){
+ms=Math.round(performance.now()-t0);st='done';ar.className='';tx.textContent=ms+' ms — TAP TO RETRY';
+rk=ms<225?'APEX BEAST 🔥':(ms<320?'SHADOW HUNTER ⚔️':'LOST TRAVELER 🌫️');
+sb.textContent='Rank: '+rk;document.getElementById('sDisp').textContent='Speed: '+ms+' ms — '+rk;rs.style.display='block';
+}}
+function makeCard(){
+const nm=document.getElementById('pName').value.trim()||'Kai (Shadow Hunter)';
+const c=document.getElementById('cvs'),x=c.getContext('2d');
+c.style.display='block';document.getElementById('sBtn').style.display='block';
+x.fillStyle='#090b10';x.fillRect(0,0,440,220);
+x.strokeStyle='#c5a059';x.lineWidth=4;x.strokeRect(8,8,424,204);
+x.fillStyle='#d9383a';x.font='bold 15px sans-serif';x.fillText('BEYOND THE FOG — HUNTER CARD',24,40);
+x.fillStyle='#fff';x.font='bold 25px sans-serif';x.fillText(nm.toUpperCase(),24,88);
+x.fillStyle='#c5a059';x.font='bold 18px sans-serif';x.fillText('Reflex Speed: '+ms+' ms',24,128);
+x.fillStyle='#2ecc71';x.font='bold 16px sans-serif';x.fillText('Rank: '+rk,24,156);
+x.fillStyle='#8b93a6';x.font='13px sans-serif';x.fillText('zorogamerx.itch.io/beyond-the-fog',24,194);
+}
+function saveCard(){
+const a=document.createElement('a');a.download='HunterCard.png';a.href=document.getElementById('cvs').toDataURL();a.click();
+}
+function unlock(){
+const u=document.getElementById('uTxt');u.textContent='Unlocking in 3 seconds...';u.style.color='#c5a059';
+setTimeout(()=>{u.textContent='Unlocked! Enjoy Beyond the Fog:';u.style.color='#2ecc71';document.getElementById('dlBtn').style.display='block';},3000);
+}
+</script>
+</body>
+</html>
