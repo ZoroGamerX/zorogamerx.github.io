@@ -77,7 +77,7 @@ tm=setTimeout(()=>{st='go';ar.className='go';tx.textContent='UNLEASH THE BEAST!'
 clearTimeout(tm);st='idle';ar.className='';tx.textContent='TOO EARLY! TAP TO RETRY';sb.textContent='The mist consumed you';
 }else if(st==='go'){
 ms=Math.round(performance.now()-t0);
-if(ms<100){st='idle';ar.className='';tx.textContent='LUCKY GUESS! TAP TO RETRY';sb.textContent='Human limit is >100ms';return;}
+if(ms<10){st='idle';ar.className='';tx.textContent='LUCKY GUESS! TAP TO RETRY';sb.textContent='Human limit is >100ms';return;}
 st='done';ar.className='';tx.textContent=ms+' ms — TAP TO RETRY';
 rk=ms<225?'APEX BEAST 🔥':(ms<320?'SHADOW HUNTER ⚔️':'LOST TRAVELER 🌫️');
 sb.textContent='Rank: '+rk;document.getElementById('sDisp').textContent='Speed: '+ms+' ms — '+rk;rs.style.display='block';
